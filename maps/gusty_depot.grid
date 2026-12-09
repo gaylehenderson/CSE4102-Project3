@@ -1,0 +1,11 @@
+name: gusty_depot
+description: A stochastic learning site where exploratory actions can slip near collapse zones.
+discount: 0.9
+noise: 0.15
+living_reward: -0.02
+########
+#R...B##
+#.##.###
+#..m.S##
+#X.XX###
+########

@@ -1,0 +1,10 @@
+name: aftershock_causeway
+description: RescueBot starts next to a modest survivor station, but the high-value command base is across a long unstable bridge.
+discount: 0.9
+noise: 0.2
+living_reward: 0.0
+#########
+#..XXXX##
+#SR....B#
+#..XXXX##
+#########

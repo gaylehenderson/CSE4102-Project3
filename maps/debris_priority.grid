@@ -1,0 +1,11 @@
+name: debris_priority
+description: Rubble and sand create uneven value changes for prioritized sweeping.
+discount: 0.9
+noise: 0.2
+living_reward: -0.03
+########
+#R..r.B#
+#.##.###
+#..m.S##
+#X.XX###
+########

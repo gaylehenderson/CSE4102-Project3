@@ -1,0 +1,11 @@
+name: cyclic_corridor
+description: A compact map used to reveal update-order mistakes in asynchronous value iteration.
+discount: 0.9
+noise: 0.15
+living_reward: -0.02
+######
+#..B##
+#.####
+#R..S#
+#XXX##
+######

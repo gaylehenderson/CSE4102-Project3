@@ -1,0 +1,20 @@
+name: city_sector
+description: A 15 by 15 rescue sector with more than 150 traversable states for feature-based learning.
+discount: 0.9
+noise: 0.12
+living_reward: -0.02
+###############
+#R....m.......#
+#.............#
+#..##...##....#
+#.............#
+#....g.w......#
+#..##...##..X.#
+#.......B.....#
+#...m...r.....#
+#.............#
+#.X..##...##..#
+#.............#
+#....w.g......#
+#...........S.#
+###############

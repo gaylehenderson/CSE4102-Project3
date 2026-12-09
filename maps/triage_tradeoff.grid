@@ -1,0 +1,12 @@
+name: triage_tradeoff
+description: A tuning map with an upper survivor route, a lower risky base corridor, and a safer route around the collapse zone.
+discount: 0.9
+noise: 0.2
+living_reward: 0.0
+############
+#..........#
+#..S####...#
+#R####.....#
+#.........B#
+#XXXXXXX...#
+############

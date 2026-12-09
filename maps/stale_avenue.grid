@@ -1,0 +1,10 @@
+name: stale_avenue
+description: A stored pre-disaster avenue map whose walls are right but whose terrain costs are wrong.
+discount: 0.9
+noise: 0.0
+living_reward: -0.02
+############
+#R.wwww...B#
+#.########.#
+#..........#
+############

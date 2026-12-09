@@ -1,0 +1,19 @@
+{
+  "score": 1.0,
+  "max_score": 1,
+  "output": "[PASS] q2 (0.5/0.5)\n[PASS] q2.R Self-reflection for Q2 (0.5/0.5)",
+  "tests": [
+    {
+      "name": "q2",
+      "score": 0.5,
+      "max_score": 0.5,
+      "output": "passed"
+    },
+    {
+      "name": "q2.R Self-reflection for Q2",
+      "score": 0.5,
+      "max_score": 0.5,
+      "output": "Completed self-reflection in scenario_answers.py (74 words)."
+    }
+  ]
+}

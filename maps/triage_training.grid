@@ -1,0 +1,11 @@
+name: triage_training
+description: Small ward with mixed terrain, a near survivor station, a better triage base, and unstable collapse cells.
+discount: 0.9
+noise: 0.2
+living_reward: -0.04
+#######
+#..B###
+#.#.###
+#R.m.S#
+#XX.X##
+#######
