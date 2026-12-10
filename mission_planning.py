@@ -79,8 +79,13 @@ class RescueValuePlanner(ValueEstimationAgent):
 
 class RoundRobinRescuePlanner(RescueValuePlanner):
     def run_value_iteration(self):
-        "*** YOUR CODE HERE ***"
-        raise NotImplementedError
+        states = list(self.mdp.get_states())
+        for i in range(self.iterations):
+            state = states[i % len(states)]          
+            actions = self.mdp.get_possible_actions(state)
+            if not actions:                          
+                continue
+            self.values[state] = max(self.compute_q_value_from_values(state, a) for a in actions) #from question 1 to find the max of the action states
 
 
 # === Q5 SELF-REFLECTION (0.5 point) ===
@@ -103,8 +108,59 @@ class PrioritySweepRescuePlanner(RoundRobinRescuePlanner):
         super().__init__(mdp, discount, iterations)
 
     def run_value_iteration(self):
-        "*** YOUR CODE HERE ***"
-        raise NotImplementedError
+        states = list(self.mdp.get_states())
+        
+        predecessors = {}
+
+        for s in states:
+            predecessors[s] = set()
+        
+        #identify predecessors    
+        for s in states:  
+            for a in self.mdp.get_possible_actions(s): 
+                for next_state, prob in self.mdp.get_transition_states_and_probs(s, a):
+                    if prob > 0:
+                        predecessors[next_state].add(s)
+        
+        
+        queue = util.PriorityQueue()
+        for s in states:
+            if self.mdp.get_possible_actions(s):
+                max_value = float('-inf')
+
+                for a in self.mdp.get_possible_actions(s):
+                    q_value = self.compute_q_value_from_values(s, a)
+
+                    if q_value > max_value:
+                        max_value = q_value
+                    
+                diff = abs(self.values[s] - max_value)
+                queue.push(s, -diff) #max value goes to the top because we're taking the negative of it
+        
+        for interation in range(self.iterations): 
+            if queue.is_empty():
+                break
+            s = queue.pop()
+            if self.mdp.get_possible_actions(s):  #no end state!
+                max_value = float('-inf')
+
+                for a in self.mdp.get_possible_actions(s):
+                    q_value = self.compute_q_value_from_values(s, a)
+
+                    if q_value > max_value:
+                        max_value = q_value
+                self.values[s] = max_value  #fix its score using the best move
+            for p in predecessors[s]:  #update out of date scores
+                max_value = float('-inf')
+                
+                for a in self.mdp.get_possible_actions(p):
+                    q_value = self.compute_q_value_from_values(p, a)
+
+                    if q_value > max_value:
+                        max_value = q_value
+                diff = abs(self.values[p] - max_value) 
+                if diff > self.theta:  
+                    queue.update(p, -diff)
 
 
 # === Q11 SELF-REFLECTION (0.5 point) ===
